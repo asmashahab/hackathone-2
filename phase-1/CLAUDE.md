@@ -11,6 +11,12 @@
 
 This is Phase I of the "Evolution of Todo" hackathon project. It's a command-line todo application built using **Spec-Driven Development** with Claude Code.
 
+**Key Features:**
+- 5 core operations (Add, View, Update, Delete, Mark Complete)
+- JSON file persistence (tasks saved between sessions)
+- 4-layer clean architecture
+- Type hints and comprehensive docstrings
+
 **Key Constraint:** All code was generated via Spec-Driven Development. No manual coding was performed.
 
 ---
@@ -60,9 +66,14 @@ phase-1/
 ## Key Design Decisions
 
 ### Storage Strategy
-- **Choice:** Dictionary with task ID as key
-- **Rationale:** O(1) lookup for update, delete, mark complete operations
-- **Alternative Rejected:** List (would be O(n) for ID-based operations)
+- **Choice:** JSON file persistence with in-memory dictionary
+- **Rationale:**
+  - O(1) lookup for update, delete, mark complete operations
+  - Automatic persistence between sessions
+  - Human-readable format for debugging
+  - No external database dependencies
+- **Alternative Rejected:** Pure in-memory (data loss on exit)
+- **File:** `tasks.json` in phase-1 directory
 
 ### Error Handling
 - **Choice:** Return tuples (success, message, data)
@@ -73,6 +84,7 @@ phase-1/
 - **Choice:** Sequential integers starting from 1
 - **Rationale:** Human-readable, simple, sufficient for Phase I
 - **Guarantee:** IDs never reused, even after deletion
+- **Persistence:** next_id counter saved to JSON file
 
 ### Windows Compatibility
 - **Issue:** Unicode characters caused encoding errors on Windows
@@ -209,11 +221,11 @@ This project uses only Python standard library:
 
 These are intentional limitations for Phase I:
 
-- ⚠️ **No Persistence:** Data lost on exit (expected)
 - ⚠️ **Single User:** No multi-user support
 - ⚠️ **No Search:** View shows all tasks only
 - ⚠️ **No Priorities:** Basic features only
 - ⚠️ **ASCII Only:** No Unicode for Windows compatibility
+- ⚠️ **Local Storage:** JSON file stored locally (no cloud sync)
 
 These will be addressed in future phases.
 

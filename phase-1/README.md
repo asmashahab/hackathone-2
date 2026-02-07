@@ -25,7 +25,7 @@ A command-line todo application built using **Spec-Driven Development** with Cla
 
 - **Language:** Python 3.13+
 - **Package Manager:** UV
-- **Storage:** In-memory (Python dictionaries)
+- **Storage:** JSON file persistence (tasks.json)
 - **Development Method:** Spec-Driven Development with Claude Code
 
 ---
@@ -220,10 +220,13 @@ Enter task ID: 1
 
 ### Storage
 
-- **Type:** In-memory dictionary
+- **Type:** JSON file persistence with in-memory dictionary
+- **File:** `tasks.json` (created automatically in phase-1 directory)
 - **Key:** Task ID (integer)
 - **Value:** Task object
 - **Performance:** O(1) lookup, update, delete by ID
+- **Persistence:** All changes automatically saved to file
+- **Loading:** Tasks loaded from file on application start
 
 ---
 
@@ -378,6 +381,62 @@ This application was built using **Spec-Driven Development**:
 5. ✅ **Implementation** - Generated code via Claude Code
 
 **Key Principle:** No manual coding - all code generated from specifications.
+
+---
+
+## JSON Persistence
+
+### How It Works
+
+Tasks are automatically saved to a `tasks.json` file in the phase-1 directory:
+
+- **Automatic Saving:** Every add, update, delete, or mark complete operation saves to file
+- **Automatic Loading:** Tasks are loaded from file when the application starts
+- **Session Continuity:** Your tasks persist between application restarts
+- **File Location:** `phase-1/tasks.json`
+
+### JSON File Format
+
+```json
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy groceries",
+      "description": "Milk, eggs, bread",
+      "completed": false,
+      "created_at": "2026-02-08T10:30:00.123456"
+    }
+  ],
+  "next_id": 2
+}
+```
+
+### Benefits
+
+- ✅ **No Data Loss:** Tasks survive application restarts
+- ✅ **Human Readable:** JSON format is easy to inspect and debug
+- ✅ **Portable:** Copy tasks.json to backup or transfer tasks
+- ✅ **Automatic:** No manual save/load commands needed
+
+### File Management
+
+**Backup Tasks:**
+```bash
+cp tasks.json tasks_backup.json
+```
+
+**Reset All Tasks:**
+```bash
+rm tasks.json
+# Application will start fresh on next run
+```
+
+**Transfer Tasks:**
+```bash
+# Copy tasks.json to another machine
+# Application will load tasks automatically
+```
 
 ---
 
