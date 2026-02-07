@@ -165,6 +165,9 @@ class TaskManager:
         if new_description is not None and new_description != "":
             task.description = new_description
 
+        # Save changes to file
+        self.storage.save_to_file()
+
         # Return success
         fields_str = ", ".join(updated_fields)
         return (True, f"[OK] Task {task_id} updated successfully! Updated: {fields_str}")
@@ -238,6 +241,9 @@ class TaskManager:
 
         # Toggle status
         task.completed = not task.completed
+
+        # Save changes to file
+        self.storage.save_to_file()
 
         # Determine status string
         status_str = "complete" if task.completed else "incomplete"
