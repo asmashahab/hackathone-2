@@ -3,6 +3,10 @@
 from sqlmodel import SQLModel, create_engine, Session
 from typing import Generator
 import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Get database URL from environment
 DATABASE_URL = os.getenv("DATABASE_URL")
