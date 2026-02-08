@@ -5,6 +5,19 @@ This is the main entry point for the FastAPI backend.
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
+from app.routes import auth, tasks
+from app.utils.database import create_db_and_tables
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Application lifespan manager - runs on startup and shutdown."""
+    # Startup: Create database tables
+    create_db_and_tables()
+    yield
+    # Shutdown: cleanup if needed
+
 
 # Create FastAPI app
 app = FastAPI(
@@ -12,7 +25,8 @@ app = FastAPI(
     description="RESTful API for Todo Application - Phase II",
     version="1.0.0",
     docs_url="/docs",
-    redoc_url="/redoc"
+    redoc_url="/redoc",
+    lifespan=lifespan
 )
 
 # Configure CORS
@@ -30,6 +44,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Include routers
+app.include_router(auth.router)
+app.include_router(tasks.router)
+
+
 # Health check endpoint
 @app.get("/")
 async def root():
@@ -40,6 +59,7 @@ async def root():
         "version": "1.0.0"
     }
 
+
 @app.get("/health")
 async def health_check():
     """Health check endpoint"""
@@ -47,8 +67,3 @@ async def health_check():
         "status": "healthy",
         "service": "todo-api"
     }
-
-# TODO: Import and include routers
-# from app.routes import auth, tasks
-# app.include_router(auth.router)
-# app.include_router(tasks.router)
